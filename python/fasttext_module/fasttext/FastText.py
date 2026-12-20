@@ -285,7 +285,7 @@ class _FastText:
             else:
                 return pair[0]
         else:
-            return self.get_words(include_freq)
+            return self.get_words(include_freq, on_unicode_error)
 
     def get_line(self, text, on_unicode_error="strict"):
         """

@@ -23,6 +23,7 @@ from .helpers import (
     get_random_words,
     build_supervised_model,
     build_unsupervised_model,
+    default_kwargs,
     get_random_data,
 )
 
@@ -393,6 +394,21 @@ def test_unsupervised_get_labels_returns_vocab(kwargs):
     assert len(labels_with_freq) == len(freqs)
     # For an unsupervised model, labels should be the same as words.
     assert labels_no_freq == words
+
+
+def test_unsupervised_get_labels_unicode_errors(tmp_path):
+    corpus = tmp_path / "train.txt"
+    corpus.write_bytes(b"bad\xff bad\xff good\n")
+    model = fasttext.train_unsupervised(str(corpus), **default_kwargs({"t": 1.0}))
+
+    with pytest.raises(UnicodeDecodeError):
+        model.get_labels()
+
+    for errors, word in (("ignore", "bad"), ("replace", "bad\ufffd")):
+        words = model.get_words(on_unicode_error=errors)
+        assert model.get_labels(on_unicode_error=errors) == words
+        labels, freqs = model.get_labels(include_freq=True, on_unicode_error=errors)
+        assert dict(zip(labels, freqs)) == {word: 2, "good": 1, fasttext.EOS: 1}
 
 
 @pytest.mark.parametrize("kwargs", supervised_settings)
