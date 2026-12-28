@@ -97,9 +97,9 @@ There is also the master branch that contains all of our most recent work, but c
 ### Building fastText using make (preferred)
 
 ```shell
-wget https://github.com/munlicode/fasttext-community/archive/refs/tags/v0.11.9.zip
-unzip v0.11.9.zip
-cd fasttext-community-0.11.9
+wget https://github.com/munlicode/fasttext-community/archive/refs/tags/v0.11.10.zip
+unzip v0.11.10.zip
+cd fasttext-community-0.11.10
 make
 ```
 

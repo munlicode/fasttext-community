@@ -8,7 +8,7 @@
 
 cmake_minimum_required(VERSION 3.10)
 # The version number. Keep pyproject.toml in sync with this.
-project(fasttext VERSION 0.11.9)
+project(fasttext VERSION 0.11.10)
 
 set(CMAKE_CXX_STANDARD 17)
 
